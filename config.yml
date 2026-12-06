@@ -1,0 +1,59 @@
+backend:
+  name: git-gateway
+  branch: main
+media_folder: static/uploads
+public_folder: /uploads
+collections:
+  - name: products
+    label: Products
+    folder: content/products
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {name: title, label: Product name, widget: string}
+      - {name: slug, label: URL slug (lowercase-with-dashes), widget: string}
+      - {name: order, label: Sort order, widget: number, default: 1}
+      - {name: price, label: Price in INR, widget: number}
+      - {name: colors, label: Colour options, widget: list, field: {name: color, label: Colour, widget: string}}
+      - {name: description, label: Short description (under 155 characters), widget: text}
+      - {name: keywords, label: SEO keywords (comma separated), widget: string, required: false}
+      - {name: image, label: Product photo, widget: image}
+      - {name: image_alt, label: Photo alt text, widget: string}
+      - {name: video, label: Product video (mp4), widget: file, required: false}
+      - {name: poster, label: Video cover photo, widget: image, required: false}
+      - {name: transcript, label: Video transcript, widget: text, required: false}
+      - {name: body, label: Full details (use ## for headings), widget: markdown}
+  - name: blog
+    label: Blog
+    folder: content/blog
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {name: title, label: Title, widget: string}
+      - {name: slug, label: URL slug, widget: string}
+      - {name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+      - {name: description, label: Meta description (under 155 characters), widget: text}
+      - {name: image, label: Cover image, widget: image}
+      - {name: image_alt, label: Image alt text, widget: string}
+      - {name: body, label: Post (use ## and ### for headings), widget: markdown}
+  - name: settings
+    label: Site settings
+    files:
+      - name: settings
+        label: Settings, About and FAQ
+        file: content/settings.json
+        fields:
+          - {name: url, label: Live site URL, widget: string}
+          - {name: whatsapp, label: WhatsApp number with 91, widget: string}
+          - {name: instagram, label: Instagram link, widget: string}
+          - {name: about, label: About page text, widget: markdown}
+          - name: faqs
+            label: FAQs
+            widget: list
+            fields:
+              - {name: q, label: Question, widget: string}
+              - {name: a, label: Answer, widget: text}

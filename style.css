@@ -1,0 +1,23 @@
+:root{--b:#111;--g:#555;--l:#f4f4f4}*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--b);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--b)}.w{max-width:1000px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #ddd}header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:800;font-size:22px;text-decoration:none}.logo img{height:40px;width:auto;display:block}
+nav a{margin-right:16px;text-decoration:none;font-weight:600}nav a:last-child{margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:30px 0 14px}h2{font-size:clamp(24px,4vw,34px);margin:40px 0 12px}h3{font-size:21px;margin:24px 0 8px}
+.btn{display:inline-block;background:var(--b);color:#fff;padding:13px 24px;border-radius:6px;font-weight:700;text-decoration:none;margin:4px 8px 4px 0}
+.btn.o{background:#fff;color:var(--b);border:2px solid var(--b)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #06f;outline-offset:2px}
+.crumbs{font-size:15px;color:var(--g);padding-top:14px}.crumbs a{color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding:0;list-style:none}
+.card{border:1px solid #ddd;border-radius:8px;padding:12px}.card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:var(--l)}
+.card h3{margin:10px 0 4px}.price{font-weight:800;font-size:22px}
+img{max-width:100%;height:auto}.hero-img{width:100%;max-width:520px;aspect-ratio:1/1;object-fit:cover;border-radius:8px;background:var(--l)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.vid{margin:0;max-width:340px;position:relative}.vid video{width:100%;aspect-ratio:9/16;background:#000;border-radius:8px;display:block}
+.pp{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--b);border:2px solid var(--b);border-radius:6px;padding:8px 18px;font:700 16px system-ui;cursor:pointer}
+.tr{max-width:340px;margin-top:8px}.band{background:var(--l);padding:30px 0;margin:40px 0;text-align:center}.band strong{font-size:clamp(34px,7vw,56px);display:block}
+table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid #ddd;padding:10px;text-align:left}th{background:var(--l)}
+details{border-bottom:1px solid #ddd;padding:12px 0}summary{font-weight:700;cursor:pointer}
+form label{display:block;margin:12px 0 4px;font-weight:600}input,textarea{width:100%;padding:12px;font:inherit;border:2px solid #999;border-radius:6px}
+footer{background:var(--b);color:#fff;margin-top:50px;padding:30px 0;font-size:16px}footer a{color:#fff;margin-right:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
