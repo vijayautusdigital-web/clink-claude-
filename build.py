@@ -36,9 +36,9 @@ def page(path,title,desc,h1,body,crumbs=(),ld=(),image=None,home=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{U}{og}"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css">{"".join(jl(s) for s in sch)}</head><body>
-<header><div class="w"><a class="logo" href="/">{logo}</a><nav aria-label="Main"><a href="/">Home</a><a href="/products/">Products</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
-{nav}<main class="w"><h1>{e(h1)}</h1>{body}</main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&display=swap"><link rel="stylesheet" href="/style.css">{"".join(jl(s) for s in sch)}</head><body>
+<header><div class="w hd"><a class="logo" href="/">{logo}</a><nav aria-label="Main"><a href="/">Home</a><a href="/products/">Collections</a><a href="/blog/">Blogs</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><a class="btn o sm" href="{wa("Hi clink.n.co")}">WhatsApp</a></div></header>
+{nav}<main class="w">{("<h1>"+e(h1)+"</h1>") if h1 else ""}{body}</main>
 <footer><div class="w"><p>© clink.n.co. Cute keychains at very low prices.</p><a href="{S['instagram']}" rel="noopener">Instagram</a><a href="{wa("Hi clink.n.co")}">WhatsApp 9810690926</a><a href="/products/">Products</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div></footer>
 <script src="/site.js" defer></script>{ident}</body></html>'''
     d=f'{O}/{path}' if path else O;os.makedirs(d,exist_ok=True);open(d+'/index.html','w').write(out)
@@ -48,13 +48,13 @@ FAQLD={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":
 # Home
 fv=next((p for p in P if p.get('video')),None)
 vid=f'<h2>Watch our keychains</h2><div class="two">{video(fv)}<div><h3>{e(fv["title"])}</h3><p>{e(fv["description"])}</p><a class="btn" href="/products/{fv["slug"]}/">See details</a></div></div>' if fv else ''
-home=(f'<div class="two"><div><p>Cute keychains. Very low prices. Order in one tap on WhatsApp.</p><a class="btn" href="{wa("Hi clink.n.co, I want to order a keychain")}">Order on WhatsApp</a><a class="btn o" href="/products/">See all keychains</a></div>'
+home=(f'<div class="two top"><div><p class="eye">Clink n Co · Accessories</p><h1>Keychains that keep your favourites close.</h1><p>Cute keychains at very low prices. Pick your colour and order in one tap on WhatsApp.</p><a class="btn" href="{wa("Hi clink.n.co, I want to order a keychain")}">Order on WhatsApp</a><a class="btn o" href="/products/">See all keychains</a></div>'
   f'{img(P[0]["image"],P[0]["image_alt"],"hero-img",pri=True) if P else ""}</div>'
   '<h2>Our keychains</h2><ul class="grid">'+''.join(card(p) for p in P)+'</ul>'+vid+
   f'</main><div class="band"><div class="w"><strong>200+ happy customers</strong><p>Join them. Grab your keychain today.</p><a class="btn" href="{wa("Hi clink.n.co, I want to order")}">Order now</a></div></div><main class="w">'
   '<h2>Why choose clink.n.co</h2><h3>Very low prices</h3><p>Every keychain is priced to be easy on your wallet.</p><h3>Many colours</h3><p>Pick the colour you love.</p><h3>Easy ordering</h3><p>Just send us a WhatsApp message.</p>'
   '<h2>From our blog</h2><ul>'+''.join(f'<li><a href="/blog/{b["slug"]}/">{e(b["title"])}</a></li>' for b in B[:3])+'</ul>'+faq())
-page('','clink.n.co | Cute Keychains at Very Low Prices','Buy cute keychains at very low prices. Many colours. Order easily on WhatsApp. Trusted by 200+ happy customers.','Cute Keychains at Very Low Prices',home,ld=[FAQLD],home=True)
+page('','clink.n.co | Cute Keychains at Very Low Prices','Buy cute keychains at very low prices. Many colours. Order easily on WhatsApp. Trusted by 200+ happy customers.','',home,ld=[FAQLD],home=True)
 # Products
 rows=''.join(f'<tr><td><a href="/products/{p["slug"]}/">{e(p["title"])}</a></td><td>{e(", ".join(p["colors"]))}</td><td>₹{p["price"]}</td><td><a href="{wa("Hi clink.n.co, I want to order: "+p["title"])}">Order</a></td></tr>' for p in P)
 page('products','Keychains Price List and Colours | clink.n.co','See every clink.n.co keychain with price and colour options. Order on WhatsApp.','All Keychains',
@@ -62,8 +62,8 @@ page('products','Keychains Price List and Colours | clink.n.co','See every clink
 for p in P:
     ld={"@context":"https://schema.org","@type":"Product","name":p['title'],"description":p['description'],"image":U+p['image'],"color":p['colors'],"offers":{"@type":"Offer","priceCurrency":"INR","price":str(p['price']),"availability":"https://schema.org/InStock","url":f'{U}/products/{p["slug"]}/'}}
     cols=''.join(f'<li>{e(c)}</li>' for c in p['colors'])
-    page(f'products/{p["slug"]}',f'{p["title"]} – ₹{p["price"]} | clink.n.co',p['description'],p['title'],
-      f'<div class="two">{img(p["image"],p["image_alt"],"hero-img",pri=True)}<div><p class="price">₹{p["price"]}</p><h2>Colour options</h2><ul>{cols}</ul><a class="btn" href="{wa("Hi clink.n.co, I want to order: "+p["title"])}">Order on WhatsApp</a></div></div>{video(p)}{md(p.get("body"))}<p><a href="/products/">See all keychains</a> or read our <a href="/blog/">blog</a>.</p>',
+    page(f'products/{p["slug"]}',f'{p["title"]} – ₹{p["price"]} | clink.n.co',p['description'],'',
+      f'<div class="two top">{img(p["image"],p["image_alt"],"hero-img",pri=True)}<div><p class="eye">Clink n Co · Accessories</p><h1>{e(p["title"])}</h1><p class="price">₹{p["price"]}</p><p>{e(p["description"])}</p><h2>Details of {e(p["title"])}</h2><a class="btn full" href="{wa("Hi clink.n.co, I want to order: "+p["title"])}">Enquire about this keychain on WhatsApp ↗</a><dl class="spec"><dt>Colours</dt><dd>{e(", ".join(p["colors"]))}</dd><dt>Material</dt><dd>{e(p.get("material") or "Metal")}</dd><dt>Design</dt><dd>{e(p.get("design") or "Cute and simple")}</dd><dt>Gift idea</dt><dd>{e(p.get("gift") or "Collectible or gift")}</dd></dl><p class="sm">Expected delivery: 2–5 days. Please confirm availability and delivery details on WhatsApp.</p></div></div>{video(p)}{md(p.get("body"))}<p><a href="/products/">See all keychains</a> or read our <a href="/blog/">blog</a>.</p>',
       [('Products','products'),(p['title'],f'products/{p["slug"]}')],[ld],p['image'])
 # Blog
 page('blog','Keychain Blog | clink.n.co','Tips, ideas and news about keychains and accessories from clink.n.co.','Our Blog','<ul class="grid">'+''.join(f'<li class="card">{img(b["image"],b["image_alt"])}<h3><a href="/blog/{b["slug"]}/">{e(b["title"])}</a></h3><p>{e(b["description"])}</p></li>' for b in B)+'</ul>',[('Blog','blog')])
